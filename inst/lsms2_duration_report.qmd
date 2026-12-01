@@ -1,0 +1,265 @@
+---
+format: html
+theme: [default, custom.scss]
+embed-resources: true
+toc: true
+toc-depth: 2
+execute: 
+  eval: true
+  echo: false
+  error: false
+  warning: false
+---
+
+```{r}
+#| label: define table theme and function
+
+rf_theme <- reactable::reactableTheme(
+  headerStyle = list(
+    background = "#0b2d68",
+    color = "white"
+  ),
+  stripedColor = "#e3f7ff",
+)
+
+create_duration_table <- function(
+  df,
+  first_col_title,
+  first_col_width = 200,
+  default_col_width = 100,
+  searchable = FALSE,
+  theme = rf_theme
+) {
+
+  reactable::reactable(
+    data = df,
+    defaultColDef = reactable::colDef(
+      maxWidth = default_col_width,
+      format = reactable::colFormat(
+        digits = 2
+      )
+    ),
+    columns = list(
+      group_name = reactable::colDef(
+        header = first_col_title,
+        width = first_col_width 
+      )
+    ),
+    fullWidth = FALSE,
+    searchable = searchable,
+    striped = TRUE,
+    theme = theme
+  )
+
+}
+
+```
+
+# Overall
+
+```{r}
+#| label: duration overall and by questionnaire
+
+# load data
+duration_total_interview <- targets::tar_read(duration_total_interview)
+duration_by_qnr <- targets::tar_read(duration_by_qnr) |>
+	dplyr::rename(group_name = qnr)
+
+duration_overall <- dplyr::bind_rows(
+  duration_total_interview,
+  duration_by_qnr
+) |>
+	dplyr::mutate(
+    order = dplyr::case_when(
+      grepl(x = group_name, pattern = "^Total") ~ 1,
+      group_name == "Household" ~ 2,
+      group_name == "Agriculture" ~ 3,
+      .default = NA
+    )
+  ) |>
+	dplyr::arrange(order) |>
+	dplyr::select(-order)
+
+create_duration_table(
+  df = duration_overall,
+  first_col_title = "Questionnaire"
+)
+
+```
+
+# By super-section
+
+## Agriculture
+
+```{r}
+#| label: by agriculture super-sections
+
+# load data
+duration_ag_overall <- targets::tar_read(duration_ag_overall)
+duration_by_ag_group <- targets::tar_read(duration_by_ag_group) |>
+	dplyr::rename(group_name = ag_group) |>
+	dplyr::mutate(
+    order = dplyr::case_when(
+      grepl(x = group_name, pattern = "^Total") ~ 1,
+      grepl(x = group_name, pattern = "Crop") ~ 2,
+      grepl(x = group_name, pattern = "Livestock") ~ 3,
+      grepl(x = group_name, pattern = "Equip") ~ 4,
+      .default = NA
+    )
+  ) |>
+	dplyr::arrange(order) |>
+	dplyr::select(-order)
+
+# compose data
+duration_by_ag_super_groups <- dplyr::bind_rows(
+  duration_ag_overall,
+  duration_by_ag_group
+)
+
+# display table
+create_duration_table(
+  df = duration_by_ag_super_groups,
+  first_col_title = "Ag section"
+)
+
+```
+
+## Consumption
+
+```{r}
+#| label: duration by consumption component
+
+# load data
+duration_conso_overall <- targets::tar_read(duration_conso_overall)
+duration_by_conso_group <- targets::tar_read(duration_by_conso_group) |>
+	dplyr::rename(group_name = conso_section)
+
+# compose stat data
+duration_by_conso_group <- dplyr::bind_rows(
+  duration_conso_overall,
+  duration_by_conso_group
+)
+
+# display table
+create_duration_table(
+  df = duration_by_conso_group,
+  first_col_title = "Consumption section"
+)
+
+```
+
+# By section
+
+### Overall
+
+<!-- searchable -->
+
+```{r}
+#| label: duration by section
+
+# load data
+duration_by_section <- targets::tar_read(duration_by_section) |>
+	dplyr::rename(group_name = section)
+
+# display stats table
+create_duration_table(
+  df = duration_by_section,
+  first_col_title = "Section",
+  searchable = TRUE
+)
+
+```
+
+### Per person
+
+```{r}
+#| label: duration per person by section
+
+# load data
+duration_by_person <- targets::tar_read(duration_by_person) |>
+	dplyr::rename(group_name = section)
+
+# display stats table
+create_duration_table(
+  df = duration_by_person,
+  first_col_title = "Section",
+  searchable = TRUE
+)
+
+```
+
+<!-- ### Per item -->
+
+# Agriculture breakdown
+
+Compute the duration of one observed unit.
+
+## Crop
+
+### Per parcel
+
+```{r}
+#| label: duration by parcel
+
+# load data
+duration_by_parcel <- targets::tar_read(duration_by_parcel) |>
+	dplyr::rename(group_name = section)
+
+# display stats table
+create_duration_table(
+  df = duration_by_parcel,
+  first_col_title = "Section"
+)
+```
+
+### Per plot
+
+```{r}
+#| label: duration by plot
+
+# load data
+duration_by_plot <- targets::tar_read(duration_by_plot) |>
+	dplyr::rename(group_name = section)
+
+# display stats table
+create_duration_table(
+  df = duration_by_plot,
+  first_col_title = "Section"
+)
+```
+
+### Per crop
+
+```{r}
+#| label: duration by crop
+
+# load data
+duration_by_crop <- targets::tar_read(duration_by_crop) |>
+	dplyr::rename(group_name = section)
+
+# display stats table
+create_duration_table(
+  df = duration_by_crop,
+  first_col_title = "Section"
+)
+```
+
+### Per crop input
+
+```{r}
+#| label: duration by input
+
+# load data
+duration_by_input <- targets::tar_read(duration_by_input) |>
+	dplyr::rename(group_name = section)
+
+# display stats table
+create_duration_table(
+  df = duration_by_input,
+  first_col_title = "Section"
+)
+```
+
+## Livestock
+
+⚠️ TODO

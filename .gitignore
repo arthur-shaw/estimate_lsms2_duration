@@ -1,0 +1,8 @@
+# R objects
+.Rproj.user
+
+# {targets} objects
+_targets/*
+
+# html report
+*.html
