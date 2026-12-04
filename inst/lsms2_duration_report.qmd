@@ -124,6 +124,37 @@ create_duration_table(
 
 ```
 
+<details>
+  <summary>See details on the sections that are crop, livestock, and other, for purposes of the table above.</summary>
+
+### Crop
+
+- AG1: PARCEL ROSTER
+- AG2: PLOT ROSTER
+- AG2: PLOT ROSTER (CONTINUED)
+- AG3: CROP PRODUCTION
+- AG4: CROP DISPOSITION
+- AG5: SEED USE & ACQUISITION
+- AG6: CROP INPUTS
+- AG7: CROP LABOR - HOUSEHOLD
+- AG8: CROP LABOR - EXTERNAL
+- AG9: CROP FARMING PRACTICES
+
+### Livestock
+
+- AG10: LIVESTOCK OWNERSHIP
+- AG11: LIVESTOCK COSTS
+- AG12: LIVESTOCK PRODUCTS
+- AG13: LIVESTOCK LABOR
+- AG14: LIVESTOCK MARKET AND MANAGEMENT PRACTICES
+
+### Other
+
+- AG15: AGRICULTURE EQUIPMENT & ASSETS
+- AG16: OTHER PRODUCTION COSTS
+
+</details>
+
 ## Consumption
 
 ```{r}
@@ -147,6 +178,23 @@ create_duration_table(
 )
 
 ```
+
+<details>
+  <summary>See the details of how sections are mapped to food and non-food, for purposes of the table above.</summary>
+
+### Food
+
+- SECTION 7: FOOD AWAY FROM HOME
+- SECTION 8: FOOD CONSUMPTION
+
+### Non-food
+
+- SECTION 9A: NON-FOOD EXPENDITURES (7 DAY)
+- SECTION 9B: NON-FOOD EXPENDITURES (30 DAY)
+- SECTION 9C: NON-FOOD EXPENDITURES (6 MONTH)
+- SECTION 9D: NON-FOOD EXPENDITURES (12 MONTH)
+
+</details>
 
 # By section
 
@@ -188,11 +236,52 @@ create_duration_table(
 
 ```
 
+<!-- 
+
+Does not break out the sub-sections
+
+- SECTION 3A-3C: HEALTH
+  - SECTION 3A: ACCESS TO HEALTH SERVICES
+  - SECTION 3B: FUNCTIONING
+  - SECTION 3C: CHILD HEALTH - IMMUNIZATION
+- SECTION 4: LABOR
+  - TEMPORARY ABSENCE
+  - JOB SEARCH
+  - MAIN JOB IDENTIFICATION
+
+ -->
+
 <!-- ### Per item -->
 
 # Agriculture breakdown
 
 Compute the duration of one observed unit.
+
+<details>
+  <summary>See the details of which modules are mapped to parcel-, plot-, crop-, and input-level, respectively.jjj</summary>
+
+### Parcel level
+
+- AG1: PARCEL ROSTER
+
+### Plot level
+
+- AG2: PLOT ROSTER
+- AG2: PLOT ROSTER (CONTINUED)
+- AG7: CROP LABOR - HOUSEHOLD
+- AG8: CROP LABOR - EXTERNAL
+
+### Crop level
+
+- AG3: CROP PRODUCTION
+- AG4: CROP DISPOSITION
+- AG5: SEED USE & ACQUISITION
+
+### Input level
+
+- AG6: CROP INPUTS
+
+</details>
 
 ## Crop
 
