@@ -6,6 +6,8 @@
 #' @param dir Character. Directory where `paradata.tab` can be found.
 #' @param dir Boolean. Whether to recurse in `dir` to find paradata in
 #' sub-directories
+#' @param completed_interview_ids Character. Vector of `interview__id`
+#' for completed interviews
 #' @param names_computed_variables Character vector. Names of
 #' computed variables.
 #'
@@ -16,6 +18,7 @@
 prepare_paradata <- function(
   dir,
   recurse = FALSE,
+  completed_interview_ids,
   names_computed_variables
 ) {
 
@@ -61,6 +64,10 @@ prepare_paradata <- function(
     paradata_df = paradata_df,
     names_computed_variables = names_computed_variables
   )
+
+  # keep completed interviews only
+  paradata_df <- paradata_df |>
+    tidytable::filter(interview__id %in% completed_interview_ids)
 
   # compute time between active events
   paradata_df <- compute_time_btw_events(events_df = paradata_df)

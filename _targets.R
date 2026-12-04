@@ -31,6 +31,7 @@ targets::tar_option_set(
 data_dir <- here::here("data")
 paradata_dir <- fs::path(data_dir, "01_paradata")
 metadata_dir <- fs::path(data_dir, "02_metadata")
+microdata_dir <- fs::path(data_dir, "03_microdata")
 r_script_dir <- here::here("R")
 
 # ------------------------------------------------------------------------------
@@ -43,6 +44,7 @@ dirs <- list(
     combined = fs::path(paradata_dir, "02_combined")
   ),
   meta = metadata_dir,
+  micro = microdata_dir,
   r = r_script_dir,
   inst = here::here("inst")
 )
